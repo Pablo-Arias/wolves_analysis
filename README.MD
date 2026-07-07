@@ -25,8 +25,9 @@ Then execute these scripts:
 - Unison Analysis - Main method for paper - Dataset 1 : This python notebook performs the unison analysis 1 presented in the paper.
 - Unison Analysis - Leader_follower_dynamics - Data set 2 : This python notebook performs the unison analysis 2 presented in the paper, which relies on defining leaders and followers
 - Unison Analysis - Transposition method:  : This python notebook performs the transposition analysis presented in the paper.
+- Identity Analysis.ipynb : Replicates the identity analysis in the paper
 
-
+# Permutations
 Although it is not needed to replicate all the results and analyses, this repository also has a set of scripts to re-perform the permutations to perform maximum statistics, which can be executed in HPC clusters running SLURM, as these run much faster if run in parallel. These scripts are in the scripts_for_permutations folder. There, you will find two analyse_howls.py and analyse_howls_job.sh as well as permutation_job.sh, permutation_for_max_statistics.py. In the code, you can choose one of these three datasets to perform the permutations on :
 
 ```
@@ -36,3 +37,10 @@ csv_file_name = "../data/all_cts_df_leader_follower_pitch_accuracy_control_analy
 ```
 
 These scripts will generate all permutations inside : "base_path_indiv_csvs", where then they can be read by the different notebooks.
+
+# R scripts
+The repository also contains the R scripts to perform the statsitical tests. These can be found inside the R_scripts folder.
+
+- 
+- identity_analysis : Contains the statistics for the identity analysis (Figure 2)
+- dtw_real_and_artificial : Contains the statistics of the DTW similarity measures (Main paper Figure 4)

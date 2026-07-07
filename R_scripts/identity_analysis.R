@@ -15,7 +15,7 @@ library("sjPlot")
 setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 #Import data
-file_name = "../data/pack_mi_df.csv" # SRM relationship data of Q2-Q1 normalisation
+file_name = "../data/pack_mi_df.csv"
 
 #read data
 data = read.table(file_name, header=TRUE,sep=',')
