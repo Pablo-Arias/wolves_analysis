@@ -1,6 +1,6 @@
 ## execute with this script:
 ## Execute script : 
-## sbatch --account project0028 analyse_howls_job.sh
+## sbatch --account <your_account> analyse_howls_job.sh
 
 import pandas as pd
 import seaborn as sns

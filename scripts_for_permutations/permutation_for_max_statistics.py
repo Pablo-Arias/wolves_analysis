@@ -1,6 +1,6 @@
 ## execute with this script:
 ## Execute script : 
-## sbatch --account project0028 permutation_job.sh
+## sbatch --account <your_account> permutation_job.sh
 
 import pandas as pd
 import seaborn as sns
