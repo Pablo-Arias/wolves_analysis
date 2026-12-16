@@ -23,4 +23,4 @@ module load apps/miniforge
 
 conda activate stim39
 
-python permutation_for_max_statistics.py -u pa121h -A "project0028"
+python permutation_for_max_statistics.py

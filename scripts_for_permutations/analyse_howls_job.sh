@@ -23,4 +23,4 @@ module load apps/miniforge
 
 conda activate stim39
 
-python analyse_howls.py -u pa121h -A "project0028"
+python analyse_howls.py

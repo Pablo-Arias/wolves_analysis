@@ -214,14 +214,14 @@ if __name__ == "__main__":
     BATCH_SIZE = 30  # e.g., process 1000 combinations at a time
     # Also adjust the number of workers to the cores allocated by Slurm
     MAX_WORKERS = 30
-    target_path_indiv_csvs = "data/individual_csvs_with_durations_pitch_accuracy_control/"
+    target_path_indiv_csvs = "../data/individual_csvs_with_durations_pitch_accuracy_control/"
 
     #--------------------------------------------------
     # 1) Import and organize data
     #--------------------------------------------------
-    #csv_file_name = "data/all_cts_df_leader_follower.csv"
-    #csv_file_name = "data/all_cts_df.csv"
-    csv_file_name = "data/all_cts_df_leader_follower_pitch_accuracy_control_analysis.csv"
+    #csv_file_name = "../data/all_cts_df_leader_follower.csv"
+    #csv_file_name = "../data/all_cts_df.csv"
+    csv_file_name = "../data/all_cts_df_leader_follower_pitch_accuracy_control_analysis.csv"
 
     #Import and organize data
     all_cts_df = pd.read_csv(csv_file_name)
@@ -314,8 +314,8 @@ if __name__ == "__main__":
     combined_df = pd.concat(dataframes, ignore_index=True)
 
     # Optionally, save the combined DataFrame to a new CSV file
-    #combined_df.to_csv("data/permutation_statistics_method_4.csv", index=False)
-    #combined_df.to_csv("data/permutation_statistics_method_4_for_target_cts.csv", index=False)
-    combined_df.to_csv("data/permutation_statistics_leader_follower_quantify_pitch_accuracy.csv", index=False)
+    #combined_df.to_csv("../data/permutation_statistics_method_4.csv", index=False)
+    #combined_df.to_csv("../data/permutation_statistics_method_4_for_target_cts.csv", index=False)
+    combined_df.to_csv("../data/permutation_statistics_leader_follower_quantify_pitch_accuracy.csv", index=False)
 
     print("Howl Analysis Finsihed! Congrats!")

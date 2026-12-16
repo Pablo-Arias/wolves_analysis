@@ -27,7 +27,7 @@ Then execute these scripts:
 - 1- Create DataBase with all howls : This notebook prepares the data for analysis
 - 2- Descriptive statistics : This python notebook computes the descriptive measures and their figures (Figure 1, Figure S6). The statistics are in R_scripts/descriptive_statistics.R: run the notebook up to the tables, then the R script, then the rest of the notebook
 - 3- Spectrogram and pitch contours : This notebook generates the spectrograms presented in the paper.
-- 4- Unison Analysis - Main method for paper - Dataset 1 : This python notebook performs the unison analysis with the same-individual control (Figure 2-C and 2-E, Figure 3).
+- 4- Unison Analysis - Main method for paper - Dataset 1 : This python notebook performs the unison analysis with the same-individual control (Figure 2-C and 2-E, Figure 3). The section that creates the artificial vocalisations is random and is not needed to reproduce the paper: the notebook explains where to start from.
 - 5- Unison Analysis - Leader_follower_dynamics - Data set 2 : This python notebook performs the unison analysis with the leader–follower control, which relies on defining leaders and followers (Figure 2-D and 2-F, Figure 4).
 - 6- Unison Analysis - Transposition method : This python notebook performs the transposition analysis presented in the paper (Figure 5, Figure S11).
 - 7- control_analysis_pitch_accuracy : Unison analysis with the leader–follower control, with ±25 cents of noise added to one contour of each vocalisation (Figure S10)
