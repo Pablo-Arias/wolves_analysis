@@ -1,6 +1,6 @@
-# Introdction
+# Introduction
 
-This repository contains all the code to analyse the data and generate the figures of the publication "Wolves can howl in Unison", by Pablo Arias-Sarah1,2,3,+,\*, Sarah Vlasitz4, 5, +, Friederike Range5, W. Tecumseh Fitch4.
+This repository contains all the code to analyse the data and generate the figures of the publication "Precise Pitch Matching in Wolf Howling", by Pablo Arias-Sarah1,2,3,+,\*, Sarah Vlasitz4, 5, +, Friederike Range5, W. Tecumseh Fitch4.
 
 (1) School of Psychology and Neuroscience, University of Glasgow, 62 Hillhead St, G12 8QB Glasgow, UK 
 (2) Lund University Cognitive Science, Helgonavägen 3, 223 62 Lund, Sweden 
@@ -16,31 +16,35 @@ In this repository you will find several ipython notebook repositories, which wi
 
 To execute these, you will need to download the data from : XXXXX (TODO).
 
+The notebooks "Spectrogram and pitch contours" and "Pitch extraction accuracy" also need the audio files of the database, in a folder called `audio/` at the root of the repository (file names = `wav_id` column of `all_data_df`). The notebook "Create DataBase with all howls" needs the raw pitch contours (one txt file per contour), in a folder called `text_data/` at the root of the repository.
+
 Then execute these scripts:
 
-- Create DataBase with all howls : This notebook prepares the data for analysis
-- Preprocessing : This data cleans the time series and exports a cleaned time series.
-- Descriptive statistics:  This python notebook replicates the descriptive statistics analyses made in the paper
-- Spectrogram and pitch contours : This notebook generates the spectrograms presented in the paper.
-- Unison Analysis - Main method for paper - Dataset 1 : This python notebook performs the unison analysis 1 presented in the paper.
-- Unison Analysis - Leader_follower_dynamics - Data set 2 : This python notebook performs the unison analysis 2 presented in the paper, which relies on defining leaders and followers
-- Unison Analysis - Transposition method:  : This python notebook performs the transposition analysis presented in the paper.
-- Identity Analysis.ipynb : Replicates the identity analysis in the paper
+- 1- Create DataBase with all howls : This notebook prepares the data for analysis
+- 2- Descriptive statistics : This python notebook computes the descriptive measures and their figures (Figure 1, Figure S6). The statistics are in R_scripts/descriptive_statistics.R: run the notebook up to the tables, then the R script, then the rest of the notebook
+- 3- Spectrogram and pitch contours : This notebook generates the spectrograms presented in the paper.
+- 4- Unison Analysis - Main method for paper - Dataset 1 : This python notebook performs the unison analysis with the same-individual control (Figure 2-C and 2-E, Figure 3).
+- 5- Unison Analysis - Leader_follower_dynamics - Data set 2 : This python notebook performs the unison analysis with the leader–follower control, which relies on defining leaders and followers (Figure 2-D and 2-F, Figure 4).
+- 6- Unison Analysis - Transposition method : This python notebook performs the transposition analysis presented in the paper (Figure 5, Figure S11).
+- 7- control_analysis_pitch_accuracy : Unison analysis with the leader–follower control, with ±25 cents of noise added to one contour of each vocalisation (Figure S10)
+- 8 - Identity Analysis : Replicates the identity analysis in the paper (Figure 2-A and 2-B, Table S7)
+- 9- Pitch extraction accuracy : Compares our manual contours with Praat on solo howls (Figure S8) and plots the zoomed spectrograms of Figure S9
 
 # Permutations
 Although it is not needed to replicate all the results and analyses, this repository also has a set of scripts to re-perform the permutations to perform maximum statistics, which can be executed in HPC clusters running SLURM, as these run much faster if run in parallel. These scripts are in the scripts_for_permutations folder. There, you will find two analyse_howls.py and analyse_howls_job.sh as well as permutation_job.sh, permutation_for_max_statistics.py. In the code, you can choose one of these three datasets to perform the permutations on :
 
 ```
-csv_file_name = "../data/all_cts_df.csv" # Main analysis
-csv_file_name = "../data/all_cts_df_leader_follower.csv" # Control analysis 2
+csv_file_name = "../data/all_cts_df.csv" # Same-individual control
+csv_file_name = "../data/all_cts_df_leader_follower.csv" # Leader–follower control
 csv_file_name = "../data/all_cts_df_leader_follower_pitch_accuracy_control_analysis.csv" # control accuracy dataset
 ```
 
 These scripts will generate all permutations inside : "base_path_indiv_csvs", where then they can be read by the different notebooks.
 
 # R scripts
-The repository also contains the R scripts to perform the statsitical tests. These can be found inside the R_scripts folder.
+The repository also contains the R scripts to perform the statistical tests. These can be found inside the R_scripts folder.
 
-- 
-- identity_analysis : Contains the statistics for the identity analysis (Figure 2)
-- dtw_real_and_artificial : Contains the statistics of the DTW similarity measures (Main paper Figure 4)
+- descriptive_statistics : Linear mixed models chorus vs solo for the eight descriptive measures (Table S5, Table S6)
+- time_in_unison : Binomial GLMMs of the time in unison at 15 cents, natural vs artificial choruses (tables written by the notebooks 4 and 5)
+- identity_analysis : Contains the statistics for the identity analysis (Figure 2-A and 2-B, Table S7)
+- dtw_real_and_artificial : Contains the statistics of the distance between contours (DTW), natural vs artificial choruses (Figure 2-E and 2-F). Run it once per control : `Rscript dtw_real_and_artificial.R main_method` and `Rscript dtw_real_and_artificial.R method_leader_follower`

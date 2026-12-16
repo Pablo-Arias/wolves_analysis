@@ -12,7 +12,8 @@ library(lmerTest);
 library(dplyr);
 library("sjPlot")
 
-setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+#Run from RStudio (folder of this script) or from R_scripts/ with Rscript
+if (rstudioapi::isAvailable()) setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 #Import data
 file_name = "../data/pack_mi_df.csv"
@@ -24,28 +25,25 @@ head(data)
 #defining outcomes
 measure			                <- as.numeric(data$dtw_norm_path)
 
-#defining predictors (categorical)
-rec_id 	                <- as.factor(data$rec_id)
-individual 		          <- as.factor(data$ind1)
-partner			            <- as.factor(data$ind2)
-same_individual			    <- as.factor(data$same_individual)
-same_pack		            <- as.factor(data$same_pack)
+#The two calls of each comparison: call_group_id is "<call A>_<call B>", each call id has 3 parts (e.g. ama_solo_1)
+call_a <- sapply(as.character(data$call_group_id), function(x) paste(strsplit(x, "_")[[1]][1:3], collapse = "_"))
+call_b <- sapply(as.character(data$call_group_id), function(x) paste(strsplit(x, "_")[[1]][4:6], collapse = "_"))
+
+#rec_id is the call of ind1 (names are sorted alphabetically), so the call of ind2 is the other one
+call_ind1 <- as.character(data$rec_id)
+call_ind2 <- ifelse(call_a == call_ind1, call_b, call_a)
+
+#Each comparison is entered once for each of the two wolves (with that wolf's own call),
+#otherwise a wolf only gets the between-individual comparisons with wolves later in the alphabet (e.g. yuk gets none)
+side_1 <- data.frame(measure, individual = data$ind1, partner = data$ind2, rec_id1 = call_ind1, same_individual = data$same_individual, same_pack = data$same_pack)
+side_2 <- data.frame(measure, individual = data$ind2, partner = data$ind1, rec_id1 = call_ind2, same_individual = data$same_individual, same_pack = data$same_pack)
 
 #create new dataframe
-all_data=data.frame( measure, rec_id, individual , partner, same_individual, same_pack)
-
-# Extract rec_id1
-all_data$rec_id <- as.character(all_data$rec_id)
-all_data$rec_id1 <- sapply(all_data$rec_id, function(x) {
-  parts <- strsplit(x, "_")[[1]]
-  paste(parts[1:3], collapse = "_")
-})
-
-#Extract rec_id2
-all_data$rec_id2 <- sapply(all_data$rec_id, function(x) {
-  parts <- strsplit(x, "_")[[1]]
-  paste(parts[4:6], collapse = "_")
-})
+all_data <- rbind(side_1, side_2)
+all_data$individual      <- as.factor(all_data$individual)
+all_data$partner         <- as.factor(all_data$partner)
+all_data$same_individual <- as.factor(all_data$same_individual)
+all_data$same_pack       <- as.factor(all_data$same_pack)
 
 # Keep it minimal
 reduced_df <- all_data %>%

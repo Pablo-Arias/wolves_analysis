@@ -19,13 +19,16 @@ library(sjPlot)
 library(dplyr)
 library(tidyr)
 
-
-
-setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+#Run from RStudio (folder of this script) or from R_scripts/ with Rscript
+if (rstudioapi::isAvailable()) setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 #---SELECT THE METHOD -- everything else is autmatic
 #method = "main_method" 
 method = "method_leader_follower"
+
+#With Rscript, the method can also be given as argument : Rscript dtw_real_and_artificial.R main_method
+args = commandArgs(trailingOnly = TRUE)
+if (length(args) > 0) method = args[1]
 
 #Import data
 
@@ -64,23 +67,20 @@ head(data)
 ## ------------------------------------------------------------- ##
 ## ------------------------------------------------------------- ##
 
-# Keep it minimal
+# One value per recording: mean of the real chorus, and mean of its artificial controls
+# (the csv has each pair twice, once per individual, so keep each artificial/real vocalisation once)
 reduced_df <- all_data %>%
+  dplyr::distinct(u_id, .keep_all = TRUE) %>%
   dplyr::group_by(condition, dyad, rec_id) %>%
   dplyr::summarise(measure = mean(measure, na.rm = TRUE), .groups = "drop") %>%
   dplyr::ungroup()
 
-nul<- lmer( measure ~ 1            + (1 | dyad) , data= reduced_df, REML = FALSE )
-v0 <- lmer( measure ~ condition    + (1 | dyad) , data= reduced_df, REML = FALSE )
+# Control as reference level, so the estimate is natural minus artificial
+reduced_df$condition <- relevel(factor(reduced_df$condition), ref = "control")
 
-aov.out = anova(nul,v0)
-aov.out
-
-summary(v0)
-
-# Keep it maximal
-nul<- lmer( measure ~ 1            + (1 + condition | dyad:rec_id) , data= all_data, REML = FALSE )
-v0 <- lmer( measure ~ condition    + (1 + condition | dyad:rec_id) , data= all_data, REML = FALSE )
+# Random intercepts for dyad and for recording within dyad (the real and control values of a recording are paired)
+nul<- lmer( measure ~ 1            + (1 | dyad/rec_id) , data= reduced_df, REML = FALSE )
+v0 <- lmer( measure ~ condition    + (1 | dyad/rec_id) , data= reduced_df, REML = FALSE )
 
 aov.out = anova(nul,v0)
 aov.out
@@ -93,7 +93,7 @@ summary(v0)
 ## ------------------------------------------------------------- ##
 ## ------------------------------------------------------------- ##
 #Import data specifically done for individual statistics
-file_name = paste("../data/dtw_artificial_vs_real_for_individual_statistics_method_",method,".csv", sep="")
+file_name = paste("../data/dtw_artificial_vs_real_for_individual_statistics_",method,".csv", sep="")
 data = read.table(file_name, header=TRUE,sep=',')
 
 head(data)

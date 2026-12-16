@@ -1,2 +1,7 @@
 data/
 __pycache__/
+audio/
+text_data/
+.RData
+.Rhistory
+.DS_Store

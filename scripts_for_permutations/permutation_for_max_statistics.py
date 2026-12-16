@@ -298,7 +298,7 @@ if __name__ == "__main__":
         target_path_indiv_csvs = base_path_indiv_csvs + uuid_str + "/"
         os.makedirs(target_path_indiv_csvs, exist_ok=True)
 
-        if len(glob.glob("data/permutation/permutation_statistics_*.csv"))>nb_permutations:
+        if len(glob.glob("../data/permutation/permutation_statistics_*.csv")) >= nb_permutations:
             print("Already generated all permutations")
             continue
 
