@@ -14,9 +14,13 @@ This repository contains all the code to analyse the data and generate the figur
 
 In this repository you will find several ipython notebook repositories, which will enable you to reproduce the analyses contained in the paper.
 
-To execute these, you will need to download the data from : XXXXX (TODO).
+To execute these, you will need to download the data from : XXXXX (TODO). Unzip it and put its three folders at the root of the repository:
 
-The notebooks "Spectrogram and pitch contours" and "Pitch extraction accuracy" also need the audio files of the database, in a folder called `audio/` at the root of the repository (file names = `wav_id` column of `all_data_df`). The notebook "Create DataBase with all howls" needs the raw pitch contours (one txt file per contour), in a folder called `text_data/` at the root of the repository.
+- `data/` : the database of pitch contours (`all_data_df.csv`), the artificial vocalisations of the same-individual control (`single_together_df_unison_analysis.csv`), the results of the permutations run on the HPC cluster (`from_server/`) and the tables used by the R scripts.
+- `text_data/` : the raw pitch contours (one txt file per contour), used by the notebook "Create DataBase with all howls".
+- `audio/` : the recordings shown in the figures of the paper (Figure 3, Figure S7, Figure S8, Figure S9), used by the notebooks "Spectrogram and pitch contours" and "Pitch extraction accuracy". These notebooks skip the recordings that are not shared.
+
+The largest intermediate files (`all_cts_df*.csv`, `leader_follower_method.csv`, `method_transposition.csv`) are not shared: the notebooks 4, 5 and 6 create them again (a few minutes each).
 
 Then execute these scripts:
 
