@@ -14,7 +14,7 @@ This repository contains all the code to analyse the data and generate the figur
 
 In this repository you will find several ipython notebook repositories, which will enable you to reproduce the analyses contained in the paper.
 
-To execute these, you will need to download the data from : XXXXX (TODO). Unzip it and put its three folders at the root of the repository:
+To execute these, you will need to download the data from : https://archive.org/details/wolves_shared_data_202612 (wolves_shared_data.zip, 124 MB). Unzip it and put the three folders inside `shared_data/` at the root of the repository:
 
 - `data/` : the database of pitch contours (`all_data_df.csv`), the artificial vocalisations of the same-individual control (`single_together_df_unison_analysis.csv`), the results of the permutations run on the HPC cluster (`from_server/`) and the tables used by the R scripts.
 - `text_data/` : the raw pitch contours (one txt file per contour), used by the notebook "Create DataBase with all howls".
