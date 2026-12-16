@@ -5,3 +5,4 @@ text_data/
 .RData
 .Rhistory
 .DS_Store
+shared_data/
